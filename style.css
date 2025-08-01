@@ -1,0 +1,64 @@
+/* style.css */
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    background-color: #FADADD;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+#image-container {
+    /* This container will hold the images */
+}
+
+#question {
+    font-family: 'Sacramento', cursive;
+    font-size: 52px;
+}
+
+#options {
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 0 10px;
+    font-size: 26px;
+    font-family: 'Sacramento', cursive;
+    background-color: #FB607F;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Valentine Text Styles */
+.valentine-text {
+    text-align: center;
+    padding: 20px;
+    max-width: 80%;
+    margin: 30px auto 0;
+}
+
+.valentine-line1 {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 26px;
+    color: #A60657;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+.valentine-line2 {
+    font-family: 'Georgia', serif;
+    font-size: 20px;
+    color: #A60657;
+    line-height: 1.5;
+    font-weight: normal;
+}

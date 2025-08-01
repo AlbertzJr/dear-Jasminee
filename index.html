@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dear, Jasmine.</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap">
+    <style>
+        /* style.css */
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            background-color: #FADADD;
+        }
+
+        #container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        #image-container {
+            /* This container will hold the images */
+        }
+
+        #question {
+            font-family: 'Sacramento', cursive;
+            font-size: 52px;
+        }
+
+        #options {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            font-size: 26px;
+            font-family: 'Sacramento', cursive;
+            background-color: #FB607F;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Valentine Text Styles */
+        .valentine-text {
+            text-align: center;
+            padding: 20px;
+            max-width: 80%;
+            margin: 30px auto 0;
+        }
+
+        .valentine-line1 {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 26px;
+            color: #A60657;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .valentine-line2 {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 26px;
+            color: #A60657;
+            line-height: 1.6;
+            margin-top: 20px;
+            white-space: pre-line; /* This makes the line breaks work */
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="image-container"></div>
+        <div id="text-container">
+            <div id="question">Will You Be MY Girlfriend???</div>
+            <div id="options">
+                <button id="yes-button">Yes</button>
+                <button id="no-button">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // script.js
+
+        // Attach event listeners after DOM loads
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('yes-button').addEventListener('click', function() {
+                selectOption('yes');
+            });
+            
+            document.getElementById('no-button').addEventListener('click', function() {
+                selectOption('no');
+            });
+            
+            displayCat();
+        });
+
+        function selectOption(option) {
+            if (option === 'yes') {
+                flashRainbowColors(function() {
+                    document.getElementById('question').style.display = 'none';
+                    displayCatHeart();
+                });
+            } else if (option === 'no') {
+                document.getElementById('no-button').innerText = 'You sure?';
+                var yesButton = document.getElementById('yes-button');
+                var currentFontSize = window.getComputedStyle(yesButton).getPropertyValue('font-size');
+                var newSize = parseFloat(currentFontSize) * 2;
+                yesButton.style.fontSize = newSize + 'px';
+            } else {
+                alert('Invalid option!');
+            }
+        }
+
+        function flashRainbowColors(callback) {
+            var colors = ['#ff0000', '#ff7f00', '#ffff00', '#00ff00', '#0000ff', '#4b0082', '#9400d3'];
+            var i = 0;
+            var interval = setInterval(function() {
+                document.body.style.backgroundColor = colors[i];
+                i = (i + 1) % colors.length;
+            }, 200);
+            setTimeout(function() {
+                clearInterval(interval);
+                document.body.style.backgroundColor = '';
+                if (callback) {
+                    callback();
+                }
+            }, 2000);
+        }
+
+        function displayCat() {
+            var imageContainer = document.getElementById('image-container');
+            var catImage = new Image();
+            catImage.src = 'cat.gif';
+            catImage.alt = 'Cat';
+            catImage.onload = function() {
+                imageContainer.appendChild(catImage);
+            };
+        }
+
+        function displayCatHeart() {
+            document.getElementById('image-container').innerHTML = '';
+            var imageContainer = document.getElementById('image-container');
+            
+            // Cat heart image
+            var catHeartImage = new Image();
+            catHeartImage.src = 'cat-heart.gif';
+            catHeartImage.alt = 'Cat Heart';
+            imageContainer.appendChild(catHeartImage);
+
+            // Valentine text container
+            var textContainer = document.createElement('div');
+            textContainer.className = 'valentine-text';
+            
+            // First line
+            var line1 = document.createElement('p');
+            line1.className = 'valentine-line1';
+            line1.textContent = "This little page is powered by fever, cough… and feelings for you.";
+            
+            // Second line - with proper line breaks
+            var line2 = document.createElement('p');
+            line2.className = 'valentine-line2';
+            // Using template literal with actual line breaks
+            line2.textContent = `Wishing you a Girlfriend's Day filled with all the joy and warmth you bring into my life!
+
+Sorry I'm late but hey—ready to upgrade your title to 
+"My Girlfriend🤍"? 
+
+-Albert ElderSon 💘`;
+            
+            textContainer.appendChild(line1);
+            textContainer.appendChild(line2);
+            imageContainer.appendChild(textContainer);
+
+            document.getElementById('options').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
